@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Compare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            background: #020c1b;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            margin-left: 20px;
+        }
+
+        .compare {
+            width: 60%;
+            margin: 60px auto;
+        }
+
+        .compare div {
+            margin-bottom: 25px;
+        }
+
+        .bar {
+            height: 22px;
+            width: 0;
+            background: #00ffcc;
+            border-radius: 20px;
+            position: relative;
+            transition: width 0.8s ease;
+        }
+
+        .best {
+            background: gold;
+        }
+
+        .label {
+            position: absolute;
+            right: 12px;
+            top: -2px;
+            font-size: 13px;
+            font-weight: bold;
+            color: black;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Final Comparison</h1>
+
+<div class="compare">
+
+    <div>
+        <span>ViT</span>
+        <div class="bar" id="b1">
+            <span class="label" id="l1"></span>
+        </div>
+    </div>
+
+    <div>
+        <span>Diffusion</span>
+        <div class="bar" id="b2">
+            <span class="label" id="l2"></span>
+        </div>
+    </div>
+
+    <div>
+        <span>Hybrid</span>
+        <div class="bar best" id="b3">
+            <span class="label" id="l3"></span>
+        </div>
+    </div>
+
+</div>
+
+<script>
+let d = JSON.parse(localStorage.getItem("data"));
+
+console.log("COMPARE DATA:", d);
+
+if (!d || !d.metrics) {
+    document.body.innerHTML += "<h3 style='color:red;text-align:center'>No comparison data found</h3>";
+} else {
+    let vit = d.metrics.vit;
+    let diff = d.metrics.diff;
+    let hyb = d.metrics.hyb;
+
+    // animate bars
+    setTimeout(() => {
+        document.getElementById("b1").style.width = vit + "%";
+        document.getElementById("b2").style.width = diff + "%";
+        document.getElementById("b3").style.width = hyb + "%";
+    }, 200);
+
+    // set labels
+    document.getElementById("l1").innerText = vit.toFixed(1) + "%";
+    document.getElementById("l2").innerText = diff.toFixed(1) + "%";
+    document.getElementById("l3").innerText = hyb.toFixed(1) + "%";
+}
+</script>
+
+</body>
+</html>

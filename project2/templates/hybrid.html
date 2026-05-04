@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ViT Model</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<h1>ViT Model</h1>
+
+<img id="img" class="small-img">
+
+<div class="bar-wrap">
+  <div class="bar" id="bar"></div>
+</div>
+
+<p id="val"></p>
+
+<script>
+let d = JSON.parse(localStorage.getItem("data"));
+let score = d.metrics.vit;
+
+img.src = d.vit;
+
+setTimeout(()=> {
+  bar.style.width = score+"%";
+},200);
+
+val.innerText = score.toFixed(2)+"%";
+</script>
+
+</body>
+</html>

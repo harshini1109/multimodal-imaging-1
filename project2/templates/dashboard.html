@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="nav">MedSR AI</div>
+
+<div class="container">
+
+<h2>Model Outputs</h2>
+
+<div class="preview-wrap">
+    <img id="preview" class="preview-img">
+</div>
+
+<div class="grid">
+
+<div class="card" onclick="go('/vit')">
+<h3>ViT</h3>
+<img id="vit">
+</div>
+
+<div class="card" onclick="go('/diffusion')">
+<h3>Diffusion</h3>
+<img id="diff">
+</div>
+
+<div class="card best" onclick="go('/hybrid')">
+<h3>Hybrid</h3>
+<img id="hyb">
+</div>
+
+</div>
+
+<div class="compare-btn-wrap">
+    <button class="compare-btn" onclick="go('/compare')">Compare</button>
+</div>
+
+</div>
+
+<script>
+function go(path){
+    window.location.href = path;
+}
+
+let d = JSON.parse(localStorage.getItem("data"));
+
+preview.src = d.original;
+vit.src = d.vit;
+diff.src = d.diff;
+hyb.src = d.hyb;
+
+// 👇 ADD THIS
+document.querySelectorAll("img").forEach(img => {
+    img.addEventListener("click", () => {
+        img.classList.toggle("fullscreen");
+    });
+});
+</script>
+
+</body>
+</html>
